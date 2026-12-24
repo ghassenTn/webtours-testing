@@ -1,0 +1,3 @@
+# Optionnel : test navigateur réel (tests/selenium/)
+# La suite principale (FT/ET/BT/PT via pytest+requests) n'en a pas besoin.
+selenium>=4.15
