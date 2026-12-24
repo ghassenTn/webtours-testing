@@ -91,6 +91,19 @@ docker compose up --build        # webtours (1080) + jenkins (8080)
    Le rapport JUnit et les artefacts sont archivés sur le build
    (le test Selenium est *skipped* en Jenkins : pas de navigateur dans l'image).
 
+## Partie plus — TestSprite (bonus demandé)
+
+En complément, un testing avec **TestSprite** (agent IA via MCP) est
+préparé : PRD prêt à téléverser (`testsprite/PRD_WebTours.md`), config
+MCP sans secret en clair, script de setup
+(`testsprite/setup_testsprite.sh`), compte de test `testsprite` déjà créé
+sur l'application. Procédure et paramètres :
+[`testsprite/README_TESTSPRITE.md`](testsprite/README_TESTSPRITE.md).
+L'exécution se fait une fois avec la clé API du workspace
+stockée hors Git dans `.env` ; les tests et le rapport générés
+(`testsprite_tests/`) sont ensuite versionnés et comparés à la suite
+principale (WT-53 → WT-62 comme référence).
+
 ## Suivi Jira
 
 Projet **WT « Web Tours »** (Scrum) :
