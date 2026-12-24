@@ -1,0 +1,39 @@
+# Web Tours (application testée) + Jenkins (exécution de la suite)
+#
+# Démarrage complet :
+#   docker compose up --build
+#   - Application : http://localhost:1080/WebTours/index.htm
+#   - Jenkins     : http://localhost:8080  (admin / admin123, local uniquement)
+#
+# Application seule :
+#   docker compose up --build webtours
+services:
+  webtours:
+    build:
+      context: .
+      dockerfile: docker/webtours/Dockerfile
+    container_name: webtours-app
+    ports:
+      - "1080:1080"
+
+  jenkins:
+    build:
+      context: .
+      dockerfile: docker/jenkins/Dockerfile
+    container_name: webtours-jenkins
+    depends_on:
+      - webtours
+    ports:
+      - "8080:8080"
+    environment:
+      # Pas d'assistant de configuration au premier démarrage :
+      # le compte admin est créé par init.groovy.d/basic-security.groovy
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false"
+      JENKINS_ADMIN_ID: "admin"
+      JENKINS_ADMIN_PASSWORD: "admin123"
+      WT_BASE_URL: "http://webtours:1080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+
+volumes:
+  jenkins_home:
