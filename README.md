@@ -20,6 +20,7 @@ rapport JUnit affiche les XFAIL.
 ## Résultats (dernière exécution)
 
 - **60 tests** (59 HTTP + 1 Selenium) : **39 passed, 21 xfailed (bugs), 0 failed**
+- Jenkins build #4 **SUCCESS** : 38 passed, 1 skipped (Selenium sans navigateur en CI), 21 xfailed — rapport JUnit archivé
 - FT : 21/21 + Selenium · ET : 11 passed / 4 bugs · BT : 3 passed / 11 bugs · PT : 3 passed / 6 bugs
 - **10 bugs** relevés dans Jira (projet **WT**, tickets WT-53 → WT-62)
 - Rapport complet : [`docs/RAPPORT_TESTS.md`](docs/RAPPORT_TESTS.md)

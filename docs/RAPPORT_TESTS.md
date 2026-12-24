@@ -130,6 +130,18 @@ Vérifications tarifaires remarquables : Denver→Paris Coach 08:00 = **350 $**
   automatiquement *skipped* en Jenkins (pas de navigateur dans l'image) :
   il se lance en local avec Chrome.
 
+**Builds de mise au point :** #1 échec (option `timestamps` sans plugin),
+#2 échec (paramètre du plugin de nettoyage `ws-cleanup`), #3 échec
+(import du smoke navigateur en environnement sans Selenium → corrigé par
+un `skip` propre), **#4 SUCCESS** : `38 passed, 1 skipped, 21 xfailed`
+en 6,15 s, rapport JUnit archivé sur le build.
+En local avec Chrome, le smoke Selenium passe aussi (39 passed au total).
+
+**Captures d'écran** (`docs/captures/`) : page d'accueil dans les frames
+(`01-accueil.png`), espace connecté après login par l'interface
+(`02-espace-connecte.png`), et page d'administration servie directement
+en session anonyme, sans aucun login (`03-admin-sans-login.png`, bug WT-53).
+
 ## 8. Bugs détectés (10)
 
 | Ticket | Priorité | Résumé |
