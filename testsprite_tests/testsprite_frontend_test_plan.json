@@ -1,0 +1,924 @@
+[
+  {
+    "id": "TC001",
+    "title": "Open the administration page and save server settings",
+    "description": "A user can open the admin page, change simulation options, save them, and see that the server reconfigured message appears.",
+    "category": "admin.pl",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/admin.pl"
+      },
+      {
+        "type": "action",
+        "description": "Change one or more simulation options"
+      },
+      {
+        "type": "action",
+        "description": "Save the configuration"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the server reconfigured confirmation is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated administration settings are shown"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Create a new account and enter the connected session",
+    "description": "A visitor can register a new account and land in the personalized connected session with the member menu available.",
+    "category": "Inscription",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with a new unique username"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with a valid password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password confirmation field with the same valid password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the personal details fields with valid profile information"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the personalized welcome page is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the connected navigation menu is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Complete a roundtrip reservation and receive an invoice",
+    "description": "A signed-in traveler can select outbound and return flights, enter passenger and payment details, and complete the reservation invoice.",
+    "category": "Sélection des vols et paiement",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Click the flights search option in the connected navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select a departure city"
+      },
+      {
+        "type": "action",
+        "description": "Select an arrival city"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid departure date into the departure date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid return date into the return date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid passenger count into the passenger count field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the flight search"
+      },
+      {
+        "type": "action",
+        "description": "Select one outbound flight"
+      },
+      {
+        "type": "action",
+        "description": "Select one return flight"
+      },
+      {
+        "type": "action",
+        "description": "Submit the selected flights"
+      },
+      {
+        "type": "action",
+        "description": "Fill the passenger name fields"
+      },
+      {
+        "type": "action",
+        "description": "Fill the payment card details"
+      },
+      {
+        "type": "action",
+        "description": "Submit the reservation purchase"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a reservation invoice is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booked flight and total charge details are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Create a new account and enter the personalized session",
+    "description": "A new visitor can register an account and land in the personalized connected session with the connected navigation menu visible.",
+    "category": "Create a new Web Tours account",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /WebTours/home.html"
+      },
+      {
+        "type": "action",
+        "description": "Click the sign-up link"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the registration form with a new valid user profile"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a personalized welcome page is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the connected navigation menu is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Sign in from the navigation bar and reach the connected menu",
+    "description": "A signed-in traveler can log in from the navigation form and see the connected menu with personalized navigation options.",
+    "category": "Connexion et déconnexion",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/nav.pl?in=home"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with a valid account username"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with the matching password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the personalized welcome page is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the connected navigation menu is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Open the admin page and save server configuration",
+    "description": "An operator can open the administration page, change simulation settings, save them, and see the server reconfigured confirmation.",
+    "category": "admin server configuration save/reconfigure flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/admin.pl"
+      },
+      {
+        "type": "action",
+        "description": "Toggle one or more simulation options"
+      },
+      {
+        "type": "action",
+        "description": "Save the configuration"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a server reconfigured confirmation is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated configuration remains visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "View booked flights in the itinerary",
+    "description": "A signed-in traveler can open the itinerary and see booked flight summaries for existing reservations.",
+    "category": "itinerary viewing and reservation removal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open the itinerary from the connected navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booked flight summaries are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify reservation management controls are available"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Search for roundtrip flights with preferences",
+    "description": "A signed-in traveler can search for roundtrip flights using cities, dates, passenger count, seat preference, and seat class and see outbound and return results.",
+    "category": "Recherche de vols",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Click the flights search option in the connected navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select a departure city"
+      },
+      {
+        "type": "action",
+        "description": "Select an arrival city"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid departure date into the departure date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid return date into the return date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid passenger count into the passenger count field"
+      },
+      {
+        "type": "action",
+        "description": "Select roundtrip travel"
+      },
+      {
+        "type": "action",
+        "description": "Select a seat preference"
+      },
+      {
+        "type": "action",
+        "description": "Select a seat class"
+      },
+      {
+        "type": "action",
+        "description": "Submit the flight search"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify outbound and return flight options are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify flight details such as numbers, times, and prices are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Remove a booked flight from the itinerary",
+    "description": "A signed-in traveler can select a reservation in the itinerary and remove it successfully.",
+    "category": "Itineraire utilisateur",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?intro=true"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/itinerary.pl"
+      },
+      {
+        "type": "action",
+        "description": "Select a booked flight for removal"
+      },
+      {
+        "type": "action",
+        "description": "Submit the removal action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the selected reservation is no longer displayed in the itinerary"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Save server configuration changes",
+    "description": "A visitor can toggle administration options and save them to receive the server reconfigured confirmation.",
+    "category": "Administration du serveur",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/admin.pl"
+      },
+      {
+        "type": "action",
+        "description": "Toggle an available simulation option"
+      },
+      {
+        "type": "action",
+        "description": "Save the configuration"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a server reconfigured confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Remove a reservation from the itinerary",
+    "description": "A signed-in traveler can remove an existing reservation and see the itinerary update accordingly.",
+    "category": "itinerary viewing and reservation removal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open the itinerary from the connected navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select an existing reservation for removal"
+      },
+      {
+        "type": "action",
+        "description": "Submit the reservation removal"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the itinerary updates after removal"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the removed reservation is no longer shown"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Retain connected session navigation after sign-in",
+    "description": "A signed-in traveler can reach the personalized welcome page and see the connected navigation menu.",
+    "category": "Itineraire utilisateur",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?intro=true"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the personalized welcome page is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the connected navigation menu is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Start account registration from the home page",
+    "description": "A visitor can move from the welcome page to the customer profile registration form.",
+    "category": "Accueil et navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /WebTours/index.htm"
+      },
+      {
+        "type": "action",
+        "description": "Click the sign up link from the welcome experience"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the customer profile registration form is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC014",
+    "title": "Sign off and return to the anonymous home state",
+    "description": "A signed-in traveler can end the session and return to the anonymous home experience with the login form visible.",
+    "category": "Connexion et déconnexion",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/nav.pl?in=home"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with a valid account username"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with the matching password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Choose the sign off option from the connected menu"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the anonymous home state is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login form is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC015",
+    "title": "Update multiple administration options and save them together",
+    "description": "A visitor can change more than one server setting in the administration page and save the combined configuration successfully.",
+    "category": "Administration du serveur",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/admin.pl"
+      },
+      {
+        "type": "action",
+        "description": "Toggle one available simulation option"
+      },
+      {
+        "type": "action",
+        "description": "Toggle another available simulation option"
+      },
+      {
+        "type": "action",
+        "description": "Save the configuration"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a server reconfigured confirmation is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC016",
+    "title": "See the empty itinerary state when no flights are booked",
+    "description": "A signed-in traveler with no reservations can open the itinerary and see the no-bookings empty state.",
+    "category": "Itineraire utilisateur",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?intro=true"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/itinerary.pl"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state message is displayed for users with no reserved flights"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC017",
+    "title": "Reject registration when the username is already taken",
+    "description": "A visitor who tries to register with an existing username sees the username-taken error page.",
+    "category": "Inscription",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with an existing username"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with a valid password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password confirmation field with the same valid password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the personal details fields with valid profile information"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a username taken error page is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC018",
+    "title": "Show the empty itinerary state when no bookings exist",
+    "description": "A signed-in traveler with no reservations sees an empty-state itinerary message instead of booked flights.",
+    "category": "itinerary viewing and reservation removal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open the itinerary from the connected navigation"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state message is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no booked flight summaries are shown"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC019",
+    "title": "Open the welcome page with the login form",
+    "description": "A visitor can open the home experience and see the welcome content alongside the anonymous login form.",
+    "category": "Accueil et navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /WebTours/index.htm"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the welcome content is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the anonymous login form is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC020",
+    "title": "Return to the anonymous home state after signing off",
+    "description": "A signed-in traveler can sign off and return to the anonymous home state with the login form visible.",
+    "category": "Itineraire utilisateur",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?intro=true"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/welcome.pl"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the anonymous home state is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login form is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC021",
+    "title": "Create a registration with validation errors",
+    "description": "A visitor can submit invalid registration data and see registration validation feedback instead of entering a connected session.",
+    "category": "Registration validation states",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Click the sign-up link"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the registration form with an invalid username"
+      },
+      {
+        "type": "action",
+        "description": "Fill mismatched passwords into the password fields"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify registration validation feedback is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a connected session is not entered"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC022",
+    "title": "Reject registration when passwords do not match",
+    "description": "A visitor who enters mismatched passwords sees a password validation error instead of creating an account.",
+    "category": "Inscription",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with a new unique username"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with a valid password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password confirmation field with a different password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the personal details fields with valid profile information"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a password validation error is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC023",
+    "title": "Reject registration when the username format is invalid",
+    "description": "A visitor who enters a username with invalid characters sees a validation error instead of creating an account.",
+    "category": "Inscription",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with an invalid username"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with a valid password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password confirmation field with the same valid password"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the personal details fields with valid profile information"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a username validation error is displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC024",
+    "title": "Reject sign in with an incorrect password",
+    "description": "A visitor who enters the wrong password sees the incorrect password error page instead of entering the session.",
+    "category": "Connexion et déconnexion",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/nav.pl?in=home"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with a valid account username"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with an incorrect password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an incorrect password error page is displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC025",
+    "title": "Search flights with same-city and past-date inputs",
+    "description": "A signed-in traveler can submit a flight search with edge-case trip inputs and still see search results or a returned search page without blocking validation.",
+    "category": "Recherche de vols",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/login.pl?getInfo=true"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the username field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Click the flights search option in the connected navigation"
+      },
+      {
+        "type": "action",
+        "description": "Select the same city for departure and arrival"
+      },
+      {
+        "type": "action",
+        "description": "Fill a past date into the departure date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a past date into the return date field"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid passenger count into the passenger count field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the flight search"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the search completes without a blocking validation page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify flight results or a returned search page are displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC026",
+    "title": "Open the server administration page",
+    "description": "Any visitor can open the server administration page and view the configurable simulation options.",
+    "category": "Administration du serveur",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /cgi-bin/admin.pl"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify server configuration options are displayed"
+      }
+    ],
+    "priority": "Low"
+  }
+]

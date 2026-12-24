@@ -85,6 +85,26 @@ les tests et rapports générés sont versionnés pour le dépôt.
 
 ## Résultats de l'exécution
 
-> À compléter après le run (date, nombre de tests générés, taux de
-> réussite, écarts avec WT-53 → WT-62, capture du rapport).
-> Ticket de suivi Jira : partie plus TestSprite (voir projet WT).
+**Run du 24/12/2026 — terminé.** Bootstrap committé (Frontend/Codebase,
+compte `testsprite`, PRD téléversé), plan généré : **26 cas**,
+exécution navigateur via tunnel local : **24 passed / 2 failed (92,31 %)**,
+13 crédits consommés sur 150 (plan gratuit).
+
+- ❌ **TC009 / TC011** — suppression d'une réservation depuis l'itinéraire :
+  réservation toujours affichée / erreur de synchronisation. Non reproduit
+  dans la suite principale avec un compte neuf (TC-FT-11) → hypothèse
+  compte de test partagé entre cas, ticket **WT-65** (à confirmer).
+- ⚠️ **Couverture** : les tests admin (5) et TC025 (même ville/dates passées)
+  passent sans vérifier les refus exigés par le PRD → **WT-53, WT-56, WT-57
+  non détectés** par ce run. Aucun cas sur les limites passagers (WT-55),
+  le paiement invalide (WT-58), la XSS (WT-59) ni la fuite de mot de passe
+  dans l'URL (WT-60).
+- ✅ **Concordance** avec la suite principale sur l'inscription, les
+  validations (username déjà pris, mots de passe non concordants, format
+  username, mauvais mot de passe), la recherche, l'achat/facture,
+  l'itinéraire vide et le sign off.
+
+Détail par exigence, analyses et métriques :
+[`testsprite_tests/testsprite-mcp-test-report.md`](../testsprite_tests/testsprite-mcp-test-report.md)
+(tests Playwright Python générés : `testsprite_tests/TC*.py`).
+Suivi Jira : story WT-63, cas bonus WT-64, bug à confirmer WT-65.

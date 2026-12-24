@@ -152,7 +152,40 @@ aller-retour 2 passagers = 1400 $ — conformes.
 | #3 | FAILURE | Import Selenium en CI sans navigateur → `skip` propre (`selenium.webdriver`) |
 | **#4** | **SUCCESS** | **38 passed, 1 skipped, 21 xfailed (6,15 s)** |
 
-## 5. Livrables
+## 5. Partie plus — Testing avec TestSprite
+
+En complément de la suite principale, un cycle de test **TestSprite**
+(agent IA via MCP, outil choisi pour cette partie plus) a été exécuté
+le 24/12/2026 contre l'application locale tunnelisée
+(`localhost:1080`), avec le PRD du projet et un compte de test dédié.
+
+- Plan généré : **26 cas** (TC001 → TC026) — code Playwright/Python,
+  exécution navigateur réelle, rapports vidéo par test.
+- Résultat : **24 passed / 2 failed (92,31 %)**, 13 crédits consommés
+  sur le plan gratuit (150).
+- ❌ TC009/TC011 : suppression d'itinéraire en échec (réservation toujours
+  affichée / erreur de synchronisation) — non reproduit avec compte neuf
+  dans la suite principale, tracé en **WT-65** (à confirmer).
+- ⚠️ Écarts de couverture assumés dans l'analyse : les tests admin et
+  TC025 passent sans vérifier les refus exigés par le PRD, donc
+  **WT-53 / WT-56 / WT-57 non détectés** ; aucun cas sur les limites
+  passagers (WT-55), le paiement invalide (WT-58), la XSS (WT-59) ni la
+  fuite de mot de passe dans l'URL (WT-60).
+- ✅ Concordance avec la suite principale sur inscription, validations,
+  recherche, achat/facture, itinéraire vide et déconnexion.
+
+| | Suite principale (pytest) | TestSprite (IA) |
+|---|---|---|
+| Tests | 60 | 26 |
+| Passed | 39 | 24 |
+| Failed / XFAIL | 21 (10 bugs avérés) | 2 (suppression itinéraire, à confirmer) |
+| Périmètre fort | Limites BT + sécurité PT déterministes | Parcours fonctionnels générés zéro-code |
+
+Rapport détaillé : `testsprite_tests/testsprite-mcp-test-report.md` ;
+procédure complète : `testsprite/README_TESTSPRITE.md` ;
+suivi Jira : WT-63, WT-64, WT-65.
+
+## 6. Livrables
 
 | Livrable | Emplacement |
 |---|---|
@@ -163,8 +196,9 @@ aller-retour 2 passagers = 1400 $ — conformes.
 | Rapport de tests détaillé | `docs/RAPPORT_TESTS.md` |
 | Captures navigateur | `docs/captures/` |
 | Ce rapport de réalisation | `docs/RAPPORT_REALISATION.md` (+ PDF) |
+| Partie plus TestSprite (tests + rapport) | `testsprite/`, `testsprite_tests/` |
 
-## 6. Reproduction
+## 7. Reproduction
 
 ```bash
 # Application seule (Docker)
@@ -182,7 +216,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest tests/selenium -v   # smoke navigateur (Chrome requis)
 ```
 
-## 7. Limites
+## 8. Limites
 
 - Applets Java des dates obsolètes : saisies texte (couvre les cas limites).
 - Types Xray absents de l'instance : équivalent natif (WT-51/WT-52).

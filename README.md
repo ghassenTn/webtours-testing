@@ -103,6 +103,9 @@ L'exécution se fait une fois avec la clé API du workspace
 stockée hors Git dans `.env` ; les tests et le rapport générés
 (`testsprite_tests/`) sont ensuite versionnés et comparés à la suite
 principale (WT-53 → WT-62 comme référence).
+**Run effectué le 24/12/2026 : 26 tests générés, 24 passed / 2 failed**
+(suppression itinéraire TC009/TC011 → WT-65 à confirmer) ; rapport complet
+dans `testsprite_tests/testsprite-mcp-test-report.md`.
 
 ## Suivi Jira
 

@@ -8,3 +8,4 @@ reports/
 app/cgi-bin/MTData/
 # Configuration locale générée par TestSprite (contient des paramètres locaux)
 testsprite_tests/tmp/
+testsprite_tests/tmp/config.json

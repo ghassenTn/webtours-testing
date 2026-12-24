@@ -1,0 +1,188 @@
+version: "2"
+type: frontend
+tech_stack:
+  - Perl (scripts CGI)
+  - Apache httpd 2.4 (mod_cgi)
+  - HTML framesets (server-rendered pages, no SPA framework)
+  - JavaScript client-side validators (optional, toggled by server options)
+  - Cookies for session (MSO) and user state (MTUserInfo)
+routes:
+  - path: /WebTours/index.htm
+    file: app/htdocs/WebTours/index.htm
+    auth_required: false
+    description: Entry frameset (header frame + welcome frame)
+  - path: /WebTours/home.html
+    file: app/htdocs/WebTours/home.html
+    auth_required: false
+    description: Home page with welcome text and sign-up link
+  - path: /cgi-bin/welcome.pl
+    file: app/cgi-bin/welcome.pl
+    auth_required: false
+    description: Default page creating the MSO session cookie and loading navbar/info frames; also signOff handling and menus/search/itinerary frame layouts
+  - path: /cgi-bin/nav.pl
+    file: app/cgi-bin/nav.pl
+    auth_required: false
+    description: Navigation bar - login form when anonymous (with hidden userSession token), menu buttons (Flights, Itinerary, Home, SignOff) when connected
+  - path: /cgi-bin/login.pl?getInfo=true
+    file: app/cgi-bin/login.pl
+    auth_required: false
+    description: sign-up form (Customer Profile)
+  - path: /cgi-bin/login.pl?intro=true
+    file: app/cgi-bin/login.pl
+    auth_required: true
+    description: Personalized welcome page for connected users
+  - path: /cgi-bin/reservations.pl
+    file: app/cgi-bin/reservations.pl
+    auth_required: true
+    description: Flight search form, flight selection, payment form and invoice (same script, steps selected by submit-button parameters findFlights.x / reserveFlights.x / buyFlights.x)
+  - path: /cgi-bin/itinerary.pl
+    file: app/cgi-bin/itinerary.pl
+    auth_required: true
+    description: User itinerary - list of booked flights and removal form
+  - path: /cgi-bin/admin.pl
+    file: app/cgi-bin/admin.pl
+    auth_required: false
+    description: Server administration page for simulation options (no authentication check found in the script)
+  - path: /cgi-bin/error.pl
+    file: app/cgi-bin/error.pl
+    auth_required: false
+    description: Error pages (badPassword, usernameTaken, missingEntry, invalidData)
+features:
+  - name: Accueil et navigation
+    description: Frameset home page, welcome page and navigation bar
+    files:
+      - app/htdocs/WebTours/index.htm
+      - app/htdocs/WebTours/home.html
+      - app/cgi-bin/welcome.pl
+      - app/cgi-bin/nav.pl
+    entry_route: /WebTours/index.htm
+    user_interactions:
+      - Open the home page and see the header frame, the login form in the navbar and the welcome text in the info frame
+      - Click the sign up now link to open the registration form
+    api_calls:
+      - method: GET
+        endpoint: /cgi-bin/welcome.pl?signOff=true
+      - method: GET
+        endpoint: /cgi-bin/nav.pl?in=home
+    auth_required: false
+  - name: Inscription
+    description: Create a new account from the Customer Profile form
+    files:
+      - app/cgi-bin/login.pl
+    entry_route: /cgi-bin/login.pl?getInfo=true
+    user_interactions:
+      - Fill username, password and password confirmation
+      - Fill first name, last name, street address, city/state/zip
+      - Submit the form and see the welcome message for new members
+      - See an error message when the username is already taken, when passwords do not match, or when the username contains non-alphanumeric characters
+    api_calls:
+      - method: POST
+        endpoint: /cgi-bin/login.pl (register.x, username, password, passwordConfirm, firstName, lastName, address1, address2)
+    auth_required: false
+  - name: Connexion et deconnexion
+    description: Login with username/password and the hidden userSession token, then sign off
+    files:
+      - app/cgi-bin/nav.pl
+      - app/cgi-bin/login.pl
+      - app/cgi-bin/welcome.pl
+    entry_route: /cgi-bin/nav.pl?in=home
+    user_interactions:
+      - Fill Username and Password in the navigation bar and click Login
+      - See the personalized welcome page and the Flights/Itinerary/Home/SignOff menu
+      - See the Incorrect Password error page on a wrong password
+      - Click SignOff and see the session cookie cleared and the itinerary empty again
+    api_calls:
+      - method: POST
+        endpoint: /cgi-bin/login.pl (login.x, username, password, userSession)
+      - method: GET
+        endpoint: /cgi-bin/welcome.pl?signOff=true
+    auth_required: false
+  - name: Recherche de vols
+    description: Search flights between two cities with dates, passengers, seat preference and seat type
+    files:
+      - app/cgi-bin/reservations.pl
+      - app/cgi-bin/flightData
+    entry_route: /cgi-bin/welcome.pl?page=search
+    user_interactions:
+      - Select departure city and arrival city from the dropdowns (10 cities)
+      - Enter departure and return dates
+      - Enter number of passengers, roundtrip checkbox, seat preference (Aisle/Window/None), seat type (First/Business/Coach)
+      - Click next and see the list of flights with numbers, times and prices for outbound and return
+    api_calls:
+      - method: POST
+        endpoint: /cgi-bin/reservations.pl (findFlights.x, depart, arrive, departDate, returnDate, numPassengers, roundtrip, seatPref, seatType, advanceDiscount)
+    auth_required: true
+  - name: Sélection des vols et paiement
+    description: Choose outbound and return flights, then enter passenger names and payment card data
+    files:
+      - app/cgi-bin/reservations.pl
+    entry_route: /cgi-bin/reservations.pl
+    user_interactions:
+      - Select one outbound flight and one return flight radio button
+      - See the payment form with one passenger name field per passenger, credit card and expiration fields, and the total price
+      - Fill passenger names and credit card information
+    api_calls:
+      - method: POST
+        endpoint: /cgi-bin/reservations.pl (reserveFlights.x, outboundFlight, returnFlight, numPassengers, seatType, seatPref)
+    auth_required: true
+  - name: Facture après achat
+    description: Invoice page displayed after a successful purchase, with total charged to the card
+    files:
+      - app/cgi-bin/reservations.pl
+    entry_route: /cgi-bin/reservations.pl
+    user_interactions:
+      - Click the buy button on the payment form
+      - See the Reservation Made invoice with flight summary and total cost
+      - See the total equal to (outbound price + return price) multiplied by the number of passengers
+    api_calls:
+      - method: POST
+        endpoint: /cgi-bin/reservations.pl (buyFlights.x, outboundFlight, returnFlight, numPassengers, seatType, seatPref, firstName, lastName, address1, address2, pass1..passN, creditCard, expDate)
+    auth_required: true
+  - name: Itineraire utilisateur
+    description: List of the user's booked flights with passengers and prices, and removal of booked flights
+    files:
+      - app/cgi-bin/itinerary.pl
+    entry_route: /cgi-bin/itinerary.pl
+    user_interactions:
+      - Open the itinerary and see the Flight Transaction Summary blocks for own bookings
+      - See the No flights have been reserved message when there is no booking
+      - Check a flight checkbox and click remove to delete the booking
+    api_calls:
+      - method: GET
+        endpoint: /cgi-bin/itinerary.pl
+      - method: POST
+        endpoint: /cgi-bin/itinerary.pl (removeFlights.x, flightID, ticket checkbox)
+    auth_required: true
+  - name: Administration du serveur
+    description: admin.pl page to toggle simulation options (server errors, load errors, redirects, client-side checks)
+    files:
+      - app/cgi-bin/admin.pl
+    entry_route: /cgi-bin/admin.pl
+    user_interactions:
+      - Open the administration link from the home page
+      - Toggle option checkboxes and save, seeing the Server Reconfigured message
+    api_calls:
+      - method: GET
+        endpoint: /cgi-bin/admin.pl
+      - method: POST
+        endpoint: /cgi-bin/admin.pl (save and MSO_* options)
+    auth_required: false
+known_limitations:
+  - issue: admin.pl performs no authentication check, the administration page is served to anonymous sessions
+    location: app/cgi-bin/admin.pl
+    impact: Anyone who knows the URL can open and save server options
+  - issue: reservations.pl search and purchase steps do not verify a connected user session before showing forms or emitting an invoice
+    location: app/cgi-bin/reservations.pl
+    impact: Anonymous sessions can search flights and receive a Reservation Made invoice that is not saved to any account
+  - issue: Server-side validation is largely absent (passenger count, dates, cities, payment card are trusted from the request; optional JavaScript validation can be disabled by server options)
+    location: app/cgi-bin/reservations.pl
+    impact: Zero or negative passenger counts produce zero or negative totals, past dates and same-city trips are accepted, empty or non-numeric cards are accepted
+  - issue: User-entered names and addresses are printed into the invoice and itinerary without HTML escaping
+    location: app/cgi-bin/reservations.pl, app/cgi-bin/itinerary.pl
+    impact: Markup/script entered in a name field is reflected raw in generated pages (stored XSS)
+  - issue: On failed login the submitted password is reflected in the error frame URL, and account passwords are stored unhashed in per-user text files under MTData/users
+    location: app/cgi-bin/login.pl
+    impact: Credential leakage through URLs/logs and plaintext password storage
+  - issue: Date fields rely on obsolete Java applets for calendar picking in browsers; dates are plain text inputs
+    location: app/cgi-bin/reservations.pl (printSelectionForm applets)
+    impact: Calendar popups do not work in modern browsers, manual date entry is required
