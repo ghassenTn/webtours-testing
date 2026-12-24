@@ -19,7 +19,10 @@ import shutil
 
 import pytest
 
-selenium = pytest.importorskip("selenium", reason="Selenium non installé")
+# "selenium.webdriver" (et non "selenium") : ce dossier tests/selenium/ peut
+# masquer le package réel quand Selenium n'est pas installé (cas Jenkins).
+selenium = pytest.importorskip("selenium.webdriver",
+                               reason="Selenium non installé")
 pytestmark = pytest.mark.skipif(
     shutil.which("google-chrome") is None
     and shutil.which("chromium") is None,
