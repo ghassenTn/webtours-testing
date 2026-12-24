@@ -55,7 +55,7 @@ pipeline {
             archiveArtifacts artifacts: 'reports/**', allowEmptyArchive: true
         }
         cleanup {
-            ws key: 'cleanup', notFailBuild: true
+            cleanWs(deleteDir: true, notFailBuild: true)
         }
     }
 }

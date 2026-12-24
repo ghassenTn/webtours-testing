@@ -8,6 +8,6 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends python3 python3-venv python3-pip curl git \
  && rm -rf /var/lib/apt/lists/*
 
-RUN jenkins-plugin-cli --plugins workflow-aggregator junit git ws-cleanup
+RUN jenkins-plugin-cli --plugins workflow-aggregator junit git ws-cleanup timestamper
 
 USER jenkins
